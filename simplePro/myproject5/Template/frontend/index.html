@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Updates</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+</head>
+
+<body>
+
+    <!-- COMMON HEADER -->
+    <header class="header">
+        <h1>Welcome to Our Website</h1>
+        <h2>Get the latest updates on Movies, Sports & Politics</h2>
+    </header>
+
+    <!-- COMMON BANNER -->
+    <section class="banner">
+        <div class="images">
+            <img src="{% static 'images/bahu.jpg' %}" alt="Banner 1">
+            <img src="{% static 'images/p1.jpg' %}" alt="Banner 2">
+            <img src="{% static 'images/s1.jpg' %}" alt="Banner 3">
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- COMMON NAV MENU -->
+    <nav class="menu">
+        <ul>
+            <li><a href="{% url 'movies' %}">Movies</a></li>
+            <li><a href="{% url 'politics' %}">Politics</a></li>
+            <li><a href="{% url 'sports' %}">Sports</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENT BASED ON TYPE -->
+    {% if type == 'movie' %}
+        <h1 class="title">Latest Movie Updates</h1>
+
+        <div class="card-container">
+
+            <div class="card">
+                <img src="{% static 'images/bahu.jpg' %}">
+                <h3>Bahubali</h3>
+                <p>Action-packed epic starring Prabhas and Rana.</p>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/pushpa.jpg' %}">
+                <h3>Pushpa</h3>
+                <p>Allu Arjun is back with a powerful performance.</p>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/sallar.jpg' %}">
+                <h3>Salaar</h3>
+                <p>Prabhas returns in an intense action thriller.</p>
+            </div>
+
+        </div>
+
+    {% elif type == 'sport' %}
+        <h1 class="title">Latest Sports News</h1>
+
+        <div class="card-container">
+
+            <div class="card">
+                <img src="{% static 'images/s4.jpg' %}">
+                <h3>Cricket</h3>
+                <p>India wins the T20 series with a stunning chase.</p>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/s5.jpg' %}">
+                <h3>Football</h3>
+                <p>Barcelona defeats Real Madrid in a thrilling match.</p>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/s6.jpg' %}">
+                <h3>Hockey</h3>
+                <p>India qualifies for the World Cup finals.</p>
+            </div>
+
+        </div>
+
+    {% elif type == 'politics' %}
+        <h1 class="title">Trending Politics News</h1>
+
+        <div class="card-container">
+
+            <div class="card">
+                <img src="{% static 'images/p4.jpg' %}">
+                <h3>Election Update</h3>
+                <p>New policy announcements create major impact.</p>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/p5.jpg' %}">
+                <h3>Government Schemes</h3>
+                <p>New schemes launched to support startups.</p>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/p6.jpg' %}">
+                <h3>International Relations</h3>
+                <p>India signs trade agreement with Europe.</p>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</body>
+</html>
